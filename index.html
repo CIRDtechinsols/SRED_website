@@ -1,330 +1,1811 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SRED - Transforming Lives Through Philanthropy</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        SRED | Society for Rural and Eco Development
+    </title>
+
+    <meta
+        name="description"
+        content="Society for Rural and Eco Development - Building sustainable rural communities and promoting inclusive development."
+    >
+
+
+    <style>
+
+        /* =====================================================
+           GLOBAL RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        :root {
+
+            --primary: #1fa230;
+
+            --primary-dark: #09679f;
+
+            --light-blue: #eaf7ff;
+
+            --sky: #d9f2ff;
+
+            --text: #17324d;
+
+            --muted: #61788d;
+
+            --white: #ffffff;
+
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            font-family:
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f8fcff 0%,
+                    #eaf7ff 50%,
+                    #ffffff 100%
+                );
+
+            color: var(--text);
+
+            min-height: 100vh;
+
+            overflow-x: hidden;
+
+        }
+
+
+        /* =====================================================
+           ANIMATED BACKGROUND
+        ===================================================== */
+
+        .background {
+
+            position: fixed;
+
+            inset: 0;
+
+            overflow: hidden;
+
+            z-index: -2;
+
+            pointer-events: none;
+
+        }
+
+
+        .background-image {
+
+            position: absolute;
+
+            inset: 0;
+
+            background-image:
+                url("agriculture.jpg");
+
+            background-size: cover;
+
+            background-position: center;
+
+            opacity: 0.07;
+
+            animation:
+                backgroundZoom
+                18s
+                ease-in-out
+                infinite
+                alternate;
+
+        }
+
+
+        .background-overlay {
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(248,252,255,0.95),
+                    rgba(234,247,255,0.91),
+                    rgba(255,255,255,0.96)
+                );
+
+        }
+
+
+        @keyframes backgroundZoom {
+
+            0% {
+
+                transform:
+                    scale(1);
+
+            }
+
+            100% {
+
+                transform:
+                    scale(1.08);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           FLOATING BACKGROUND SHAPES
+        ===================================================== */
+
+        .blob {
+
+            position: absolute;
+
+            border-radius: 50%;
+
+            filter: blur(2px);
+
+            opacity: 0.45;
+
+            animation:
+                float
+                12s
+                ease-in-out
+                infinite;
+
+        }
+
+
+        .blob-one {
+
+            width: 320px;
+
+            height: 320px;
+
+            background: #c7edff;
+
+            top: -120px;
+
+            left: -80px;
+
+        }
+
+
+        .blob-two {
+
+            width: 400px;
+
+            height: 400px;
+
+            background: #dff7ff;
+
+            right: -150px;
+
+            top: 15%;
+
+            animation-delay: 2s;
+
+        }
+
+
+        .blob-three {
+
+            width: 250px;
+
+            height: 250px;
+
+            background: #bde9fb;
+
+            bottom: -80px;
+
+            left: 20%;
+
+            animation-delay: 4s;
+
+        }
+
+
+        @keyframes float {
+
+            0%,
+            100% {
+
+                transform:
+                    translate(0, 0)
+                    scale(1);
+
+            }
+
+            50% {
+
+                transform:
+                    translate(25px, -25px)
+                    scale(1.08);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        header {
+
+            width: 100%;
+
+            padding:
+                12px 7% 8px;
+
+            position: relative;
+
+            z-index: 10;
+
+        }
+
+
+        .navbar {
+
+            max-width: 1200px;
+
+            margin: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            text-decoration: none;
+
+            color: var(--text);
+
+        }
+
+
+        .brand-logo {
+
+            width: 52px;
+
+            height: 52px;
+
+            object-fit: contain;
+
+            background: white;
+
+            border-radius: 12px;
+
+            padding: 3px;
+
+            box-shadow:
+                0 10px 25px
+                rgba(22,135,199,0.18);
+
+        }
+
+
+        .brand-text strong {
+
+            display: block;
+
+            font-size: 18px;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        .brand-text span {
+
+            display: block;
+
+            font-size: 11px;
+
+            color: var(--muted);
+
+            margin-top: 2px;
+
+        }
+
+
+        /* =====================================================
+           MAIN
+        ===================================================== */
+
+        main {
+
+            min-height: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding:
+                15px 7% 70px;
+
+        }
+
+
+        .hero {
+
+            width: 100%;
+
+            max-width: 1150px;
+
+            display: grid;
+
+            grid-template-columns:
+                1.1fr 0.9fr;
+
+            gap: 55px;
+
+            align-items: center;
+
+        }
+
+
+        .hero-content {
+
+            animation:
+                fadeUp
+                1s
+                ease
+                forwards;
+
+        }
+
+
+        /* =====================================================
+           BADGE
+        ===================================================== */
+
+        .badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            background:
+                rgba(255,255,255,0.85);
+
+            border:
+                1px solid #c9eafa;
+
+            padding:
+                9px 16px;
+
+            border-radius: 50px;
+
+            color:
+                var(--primary-dark);
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            box-shadow:
+                0 8px 25px
+                rgba(22,135,199,0.08);
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .status-dot {
+
+            width: 9px;
+
+            height: 9px;
+
+            background:
+                #19b978;
+
+            border-radius: 50%;
+
+            animation:
+                pulse
+                1.8s
+                infinite;
+
+        }
+
+
+        @keyframes pulse {
+
+            0% {
+
+                box-shadow:
+                    0 0 0 0
+                    rgba(25,185,120,0.5);
+
+            }
+
+            70% {
+
+                box-shadow:
+                    0 0 0 10px
+                    rgba(25,185,120,0);
+
+            }
+
+            100% {
+
+                box-shadow:
+                    0 0 0 0
+                    rgba(25,185,120,0);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           MAIN TEXT
+        ===================================================== */
+
+        h1 {
+
+            font-size:
+                clamp(48px, 7vw, 82px);
+
+            line-height: 0.95;
+
+            letter-spacing: -3px;
+
+            margin-bottom: 15px;
+
+            color:
+                #123b5a;
+
+        }
+
+
+        h1 span {
+
+            color:
+                var(--primary);
+
+        }
+
+
+        .subtitle {
+
+            font-size:
+                clamp(20px, 2.2vw, 27px);
+
+            font-weight: 600;
+
+            color:
+                #31556d;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .description {
+
+            max-width: 620px;
+
+            font-size: 17px;
+
+            line-height: 1.8;
+
+            color:
+                var(--muted);
+
+            margin-bottom: 15px;
+
+        }
+
+
+        /* =====================================================
+           CONTACT BUTTONS
+        ===================================================== */
+
+        .contact-buttons {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+        }
+        .profile-btn {
+    position: relative;
+    top: -15px;
+}
+
+.profile-description {
+    position: relative;
+    top: -15px;
+}
+
+
+        .contact-btn {
+
+            text-decoration: none;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            padding:
+                13px 20px;
+
+            border-radius: 12px;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            transition:
+                0.3s ease;
+
+        }
+
+
+        .phone-btn {
+
+            background:
+                var(--primary);
+
+            color: white;
+
+            box-shadow:
+                0 10px 25px
+                rgba(22,135,199,0.20);
+
+        }
+
+
+        .email-btn {
+
+            background:
+                white;
+
+            color:
+                var(--primary-dark);
+
+            border:
+                1px solid #c9eafa;
+
+        }
+
+
+        .contact-btn:hover {
+
+            transform:
+                translateY(-4px);
+
+        }
+
+
+        .phone-btn:hover {
+
+            background:
+                var(--primary-dark);
+
+        }
+
+
+        .email-btn:hover {
+
+            background:
+                #f2fbff;
+
+        }
+
+
+        /* =====================================================
+           RIGHT SIDE
+        ===================================================== */
+
+        .visual {
+
+            position: relative;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: flex-start;
+
+            align-items: center;
+
+            min-height: 500px;
+
+            padding-top: 0;
+
+            animation:
+                fadeIn
+                1.3s
+                ease
+                forwards;
+
+        }
+
+
+        /* =====================================================
+           PROFILE AREA
+        ===================================================== */
+
+        .profile-area {
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            text-align: center;
+
+            position: relative;
+
+            z-index: 10;
+
+            margin-bottom: 15px;
+
+            animation:
+                profileFade
+                1.2s
+                ease
+                forwards;
+
+        }
+
+
+        .profile-btn {
+
+            text-decoration: none;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 9px;
+
+            background:
+                rgb(251, 173, 110);
+
+            color:
+                var(--primary-dark);
+
+            border:
+                1px solid #c9eafa;
+
+            padding:
+                12px 24px;
+
+            border-radius: 12px;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            transition:
+                0.3s ease;
+
+            box-shadow:
+                0 8px 20px
+                rgba(22,135,199,0.08);
+
+        }
+
+
+        .profile-btn:hover {
+
+            transform:
+                translateY(-4px);
+
+            background:
+                #f2fbff;
+
+            box-shadow:
+                0 12px 25px
+                rgba(22,135,199,0.15);
+
+        }
+
+
+        .profile-description {
+
+            max-width: 340px;
+
+            margin-top: 7px;
+
+            font-size: 12px;
+
+            line-height: 1.55;
+
+            color:
+                #31556d;
+
+            text-align: center;
+
+        }
+
+
+        @keyframes profileFade {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(-15px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           MAIN LOGO CIRCLE
+        ===================================================== */
+
+        .logo-container {
+
+            width:
+                min(390px, 75vw);
+
+            height:
+                min(390px, 75vw);
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,0.98),
+                    rgba(225,245,255,0.95)
+                );
+
+            border:
+                1px solid
+                rgba(22,135,199,0.15);
+
+            box-shadow:
+
+                0 30px 70px
+                rgba(22,135,199,0.15),
+
+                inset 0 0 40px
+                rgba(255,255,255,0.9);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            position: relative;
+
+            animation:
+                gentleFloat
+                5s
+                ease-in-out
+                infinite;
+
+        }
+
+
+        /* =====================================================
+           OUTER RING
+        ===================================================== */
+
+        .logo-container::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 108%;
+
+            height: 108%;
+
+            border-radius: 50%;
+
+            border:
+                1px solid
+                rgba(8,121,181,0.13);
+
+            animation:
+                rotateRing
+                18s
+                linear
+                infinite;
+
+        }
+
+
+        /* =====================================================
+           GREEN DECORATIVE DOT
+        ===================================================== */
+
+        .logo-container::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 13px;
+
+            height: 13px;
+
+            border-radius: 50%;
+
+            background:
+                #19b978;
+
+            top: 7%;
+
+            right: 19%;
+
+            box-shadow:
+                0 0 0 7px
+                rgba(25,185,120,0.12);
+
+        }
+
+
+        /* =====================================================
+           SRED MAIN LOGO
+        ===================================================== */
+
+        .main-logo {
+
+            width: 72%;
+
+            max-width: 300px;
+
+            height: auto;
+
+            object-fit: contain;
+
+            position: relative;
+
+            z-index: 2;
+
+            filter:
+                drop-shadow(
+                    0 15px 20px
+                    rgba(20,90,120,0.12)
+                );
+
+            animation:
+                logoFloat
+                5s
+                ease-in-out
+                infinite;
+
+        }
+
+
+        @keyframes logoFloat {
+
+            0%,
+            100% {
+
+                transform:
+                    scale(1);
+
+            }
+
+            50% {
+
+                transform:
+                    scale(1.025);
+
+            }
+
+        }
+
+
+        @keyframes gentleFloat {
+
+            0%,
+            100% {
+
+                transform:
+                    translateY(0);
+
+            }
+
+            50% {
+
+                transform:
+                    translateY(-10px);
+
+            }
+
+        }
+
+
+        @keyframes rotateRing {
+
+            from {
+
+                transform:
+                    rotate(0deg);
+
+            }
+
+            to {
+
+                transform:
+                    rotate(360deg);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           FLOATING CARDS
+        ===================================================== */
+
+        .floating-card {
+
+            position: absolute;
+
+            background:
+                rgba(255,255,255,0.92);
+
+            backdrop-filter:
+                blur(12px);
+
+            border:
+                1px solid #d8effa;
+
+            box-shadow:
+                0 15px 35px
+                rgba(23,83,116,0.12);
+
+            border-radius: 14px;
+
+            padding:
+                12px 16px;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            color:
+                #31556d;
+
+            animation:
+                cardFloat
+                4s
+                ease-in-out
+                infinite;
+
+            z-index: 5;
+
+            white-space: nowrap;
+
+        }
+
+
+        .card-one {
+
+            top: 37%;
+
+            left: -2%;
+
+        }
+
+
+        .card-two {
+
+            top: 67%;
+
+            right: -5%;
+
+            animation-delay: 1s;
+
+        }
+
+
+        .card-three {
+
+            bottom: 5%;
+
+            left: 8%;
+
+            animation-delay: 2.5s;
+
+        }
+
+
+        @keyframes cardFloat {
+
+            0%,
+            100% {
+
+                transform:
+                    translateY(0);
+
+            }
+
+            50% {
+
+                transform:
+                    translateY(-9px);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+
+            text-align: center;
+
+            padding:
+                2px 20px 8px;
+
+            color:
+                #7890a2;
+
+            font-size: 12px;
+
+            position: relative;
+
+        }
+
+
+        footer strong {
+
+            color:
+                var(--primary-dark);
+
+        }
+
+
+        /* =====================================================
+           GENERAL ANIMATIONS
+        ===================================================== */
+
+        @keyframes fadeUp {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(30px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+
+            }
+
+        }
+
+
+        @keyframes fadeIn {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    scale(0.92);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    scale(1);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           TABLET
+        ===================================================== */
+
+        @media (max-width: 850px) {
+
+            header {
+
+                padding:
+                    15px 6% 8px;
+
+            }
+
+
+            main {
+
+                padding:
+                    20px 6% 10px;
+
+            }
+
+
+            .hero {
+
+                grid-template-columns: 1fr;
+
+                gap: 25px;
+
+                text-align: center;
+
+            }
+
+
+            .hero-content {
+
+                order: 1;
+
+            }
+
+
+            .description {
+
+                margin-left: auto;
+
+                margin-right: auto;
+
+            }
+
+
+            .contact-buttons {
+
+                justify-content: center;
+
+            }
+
+
+            .visual {
+
+                order: 2;
+
+                min-height: 520px;
+
+            }
+
+
+            .profile-area {
+
+                margin-bottom: 15px;
+
+            }
+
+
+            .card-one {
+
+                left: 5%;
+
+                top: 34%;
+
+            }
+
+
+            .card-two {
+
+                right: 2%;
+
+                top: 66%;
+
+            }
+
+
+            .card-three {
+
+                left: 8%;
+
+                bottom: 4%;
+
+            }
+
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 480px) {
+
+            header {
+
+                padding:
+                    10px 5% 5px;
+
+            }
+
+
+            .brand-logo {
+
+                width: 45px;
+
+                height: 45px;
+
+            }
+
+
+            .brand-text span {
+
+                display: none;
+
+            }
+
+
+            .brand-text strong {
+
+                font-size: 17px;
+
+            }
+
+
+            main {
+
+                padding:
+                    15px 5% 5px;
+
+            }
+
+
+            .hero {
+
+                gap: 20px;
+
+            }
+
+
+            h1 {
+
+                font-size: 55px;
+
+                letter-spacing: -2px;
+
+            }
+
+
+            .subtitle {
+
+                font-size: 20px;
+
+            }
+
+
+            .description {
+
+                font-size: 15px;
+
+                line-height: 1.7;
+
+            }
+
+
+            .contact-buttons {
+
+                gap: 9px;
+
+            }
+
+
+            .contact-btn {
+
+                font-size: 13px;
+
+                padding:
+                    11px 15px;
+
+            }
+
+
+            .visual {
+
+                min-height: 430px;
+
+            }
+
+
+            .profile-btn {
+
+                font-size: 13px;
+
+                padding:
+                    11px 17px;
+
+            }
+
+
+            .profile-description {
+
+                font-size: 11px;
+
+                max-width: 280px;
+
+            }
+
+
+            .logo-container {
+
+                width: 285px;
+
+                height: 285px;
+
+            }
+
+
+            .main-logo {
+
+                width: 70%;
+
+                max-width: 210px;
+
+            }
+
+
+            .floating-card {
+
+                font-size: 10px;
+
+                padding:
+                    9px 12px;
+
+            }
+
+
+            .card-one {
+
+                top: 34%;
+
+                left: -3%;
+
+            }
+
+
+            .card-two {
+
+                top: 66%;
+
+                right: -3%;
+
+            }
+
+
+            .card-three {
+
+                bottom: 0;
+
+                left: 3%;
+
+            }
+
+
+            footer {
+
+                padding:
+                    2px 10px 8px;
+
+                font-size: 11px;
+
+            }
+
+        }
+
+
+        /* =====================================================
+           SMALL MOBILE
+        ===================================================== */
+
+        @media (max-width: 360px) {
+
+            .logo-container {
+
+                width: 250px;
+
+                height: 250px;
+
+            }
+
+
+            .main-logo {
+
+                max-width: 185px;
+
+            }
+
+
+            .floating-card {
+
+                font-size: 9px;
+
+            }
+
+
+            .card-one {
+
+                left: -5%;
+
+            }
+
+
+            .card-two {
+
+                right: -5%;
+
+            }
+
+        }
+
+    </style>
+
 </head>
+
+
 <body>
-    <!-- Header -->
-    <header class="header">
-        <div class="container">
-            <nav class="navbar">
-                <div class="logo">
-                    <h2>SRED</h2>
+
+
+    <!-- =====================================================
+         ANIMATED BACKGROUND
+    ===================================================== -->
+
+    <div class="background">
+
+        <div class="background-image"></div>
+
+        <div class="background-overlay"></div>
+
+        <div class="blob blob-one"></div>
+
+        <div class="blob blob-two"></div>
+
+        <div class="blob blob-three"></div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         HEADER
+    ===================================================== -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <a
+                href="#"
+                class="brand"
+            >
+
+                <img
+                    src="sred-logo.png"
+                    alt="SRED Logo"
+                    class="brand-logo"
+                >
+
+                <div class="brand-text">
+
+                    <strong>
+                        SRED
+                    </strong>
+
+                    <span>
+                        Society for Rural and Eco Development
+                    </span>
+
                 </div>
-                <ul class="nav-menu" id="navMenu">
-                    <li><a href="#about">About Us</a></li>
-                    <li><a href="#whatwedo">What We Do</a></li>
-                    <li><a href="#coalitions">Coalitions</a></li>
-                    <li><a href="#knowledge">Knowledge Platform</a></li>
-                    <li><a href="#events">Events</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-                <button class="donate-btn">Make a Donation</button>
-                <div class="hamburger" id="hamburger">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-            </nav>
-        </div>
+
+            </a>
+
+        </nav>
+
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1 class="hero-title">Empowering Communities, Transforming Lives</h1>
-            <p class="hero-subtitle">Building a more equitable and sustainable future through strategic philanthropy</p>
-            <div class="hero-buttons">
-                <button class="btn btn-primary">Learn More</button>
-                <button class="btn btn-secondary">Get Involved</button>
-            </div>
-        </div>
-        <div class="scroll-indicator">
-            <i class="fas fa-chevron-down"></i>
-        </div>
-    </section>
 
-    <!-- Annual Report Banner -->
-    <section class="report-banner">
-        <div class="container">
-            <div class="report-content">
-                <h2>Annual Report 2024 - 2025</h2>
-                <p>Discover our impact, achievements, and the journey of transformation</p>
-                <button class="btn btn-report">Read the Report</button>
-            </div>
-        </div>
-    </section>
 
-    <!-- About Section -->
-    <section class="about" id="about">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">About Us</h2>
-                <div class="title-underline"></div>
-            </div>
-            <div class="about-grid">
-                <div class="about-card">
-                    <div class="icon-box">
-                        <i class="fas fa-bullseye"></i>
-                    </div>
-                    <h3>Our Mission</h3>
-                    <p>To create sustainable social change by supporting innovative solutions and empowering communities across India.</p>
-                </div>
-                <div class="about-card">
-                    <div class="icon-box">
-                        <i class="fas fa-eye"></i>
-                    </div>
-                    <h3>Our Vision</h3>
-                    <p>A world where every individual has the opportunity to reach their full potential and live with dignity.</p>
-                </div>
-                <div class="about-card">
-                    <div class="icon-box">
-                        <i class="fas fa-heart"></i>
-                    </div>
-                    <h3>Our Values</h3>
-                    <p>Integrity, innovation, collaboration, and impact drive everything we do in our philanthropic journey.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+    <!-- =====================================================
+         MAIN HERO
+    ===================================================== -->
 
-    <!-- What We Do Section -->
-    <section class="what-we-do" id="whatwedo">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">What We Do</h2>
-                <div class="title-underline"></div>
-            </div>
-            <div class="services-grid">
-                <div class="service-card">
-                    <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=600&h=400&fit=crop" alt="Investment">
-                    <div class="service-overlay">
-                        <h3>Investment</h3>
-                        <p>Strategic funding to support innovative NGOs and social enterprises creating lasting impact.</p>
-                        <button class="btn btn-small">Learn More</button>
-                    </div>
-                </div>
-                <div class="service-card">
-                    <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=600&h=400&fit=crop" alt="Partnerships">
-                    <div class="service-overlay">
-                        <h3>Partnerships</h3>
-                        <p>Building collaborative ecosystems to amplify social impact and drive systemic change.</p>
-                        <button class="btn btn-small">Learn More</button>
-                    </div>
-                </div>
-                <div class="service-card">
-                    <img src="https://images.unsplash.com/photo-1593113630400-ea4288922497?w=600&h=400&fit=crop" alt="Capacity Building">
-                    <div class="service-overlay">
-                        <h3>Capacity Building</h3>
-                        <p>Empowering organizations with tools, training, and resources for sustainable growth.</p>
-                        <button class="btn btn-small">Learn More</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <main>
 
-    <!-- Coalitions Section -->
-    <section class="coalitions" id="coalitions">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Our Coalitions</h2>
-                <div class="title-underline"></div>
-            </div>
-            <div class="coalition-content">
-                <div class="coalition-item">
-                    <div class="coalition-icon">
-                        <i class="fas fa-users"></i>
-                    </div>
-                    <div class="coalition-text">
-                        <h3>The Influencers</h3>
-                        <p>Engaging leaders and changemakers to drive meaningful conversations and action on critical social issues.</p>
-                        <a href="#" class="link-arrow">View More <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </div>
-                <div class="coalition-item">
-                    <div class="coalition-icon">
-                        <i class="fas fa-handshake"></i>
-                    </div>
-                    <div class="coalition-text">
-                        <h3>The Collaborators</h3>
-                        <p>Fostering partnerships between corporates, foundations, and NGOs to maximize collective impact.</p>
-                        <a href="#" class="link-arrow">View More <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+        <section class="hero">
 
-    <!-- Reports Section -->
-    <section class="reports">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Featured Reports</h2>
-                <div class="title-underline"></div>
-            </div>
-            <div class="reports-grid">
-                <div class="report-card">
-                    <div class="report-image">
-                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=400&fit=crop" alt="Philanthropy Report">
-                    </div>
-                    <div class="report-info">
-                        <h3>SRED Report 2021</h3>
-                        <p>A comprehensive analysis of philanthropic trends and the most generous individuals in India.</p>
-                        <button class="btn btn-outline">Read More</button>
-                    </div>
-                </div>
-                <div class="report-card">
-                    <div class="report-image">
-                        <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=600&h=400&fit=crop" alt="Women Entrepreneurship">
-                    </div>
-                    <div class="report-info">
-                        <h3>Landscape Study on Women Entrepreneurship</h3>
-                        <p>Insights into challenges and opportunities for women entrepreneurs across India.</p>
-                        <button class="btn btn-outline">Read More</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Events Section -->
-    <section class="events" id="events">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Events & Media</h2>
-                <div class="title-underline"></div>
-            </div>
-            <div class="events-grid">
-                <div class="event-card">
-                    <div class="event-badge">UPCOMING</div>
-                    <h3>Launch of Women Entrepreneurship Study</h3>
-                    <div class="event-meta">
-                        <span><i class="far fa-calendar"></i> March 15, 2026</span>
-                        <span><i class="fas fa-map-marker-alt"></i> Mumbai, India</span>
-                    </div>
-                    <p>Join us for the launch of our comprehensive landscape study on women entrepreneurship.</p>
-                    <button class="btn btn-small">View More</button>
-                </div>
-                <div class="event-card">
-                    <div class="event-badge media">MEDIA</div>
-                    <h3>The Changemakers Season 2</h3>
-                    <div class="event-meta">
-                        <span><i class="far fa-calendar"></i> February 2026</span>
-                        <span><i class="fas fa-video"></i> Video Series</span>
-                    </div>
-                    <p>Stories of inspiring leaders and organizations creating transformative social impact.</p>
-                    <button class="btn btn-small">View More</button>
-                </div>
-                <div class="event-card">
-                    <div class="event-badge">BLOG</div>
-                    <h3>Empathy in the Time of Crisis</h3>
-                    <div class="event-meta">
-                        <span><i class="far fa-calendar"></i> January 2026</span>
-                        <span><i class="fas fa-pen"></i> Insights</span>
-                    </div>
-                    <p>Response from a funder in times of uncertainty - supporting grantees through difficult times.</p>
-                    <button class="btn btn-small">Read More</button>
-                </div>
-            </div>
-        </div>
-    </section>
+            <!-- =================================================
+                 LEFT CONTENT
+            ================================================== -->
 
-    <!-- Stats Section -->
-    <section class="stats">
-        <div class="container">
-            <div class="stats-grid">
-                <div class="stat-item">
-                    <div class="stat-number" data-target="500">0</div>
-                    <div class="stat-label">NGOs Supported</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number" data-target="10">0</div>
-                    <div class="stat-label">Million Lives Impacted</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number" data-target="15">0</div>
-                    <div class="stat-label">Years of Impact</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number" data-target="28">0</div>
-                    <div class="stat-label">States Reached</div>
-                </div>
-            </div>
-        </div>
-    </section>
+            <div class="hero-content">
 
-    <!-- Newsletter Section -->
-    <section class="newsletter">
-        <div class="container">
-            <div class="newsletter-content">
-                <h2>Connect With Us</h2>
-                <p>Stay updated with our latest news, reports, and impact stories</p>
-                <form class="newsletter-form">
-                    <input type="email" placeholder="Enter your email address" required>
-                    <button type="submit" class="btn btn-primary">Subscribe</button>
-                </form>
-                <div class="social-links">
-                    <a href="#"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-youtube"></i></a>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Footer -->
-    <footer class="footer" id="contact">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-column">
-                    <h3>About Us</h3>
-                    <ul>
-                        <li><a href="#">Who We Are</a></li>
-                        <li><a href="#">Guiding Principles</a></li>
-                        <li><a href="#">Our Team</a></li>
-                        <li><a href="#">Awards</a></li>
-                        <li><a href="#">Our Reports</a></li>
-                    </ul>
+                <div class="badge">
+
+                    <span class="status-dot"></span>
+
+                    Our new website will be live soon!
+
                 </div>
-                <div class="footer-column">
-                    <h3>What We Do</h3>
-                    <ul>
-                        <li><a href="#">Investment</a></li>
-                        <li><a href="#">Partnerships</a></li>
-                        <li><a href="#">Capacity Building</a></li>
-                        <li><a href="#">Knowledge Platform</a></li>
-                    </ul>
+
+
+                <h1>
+
+                    S<span>R</span>ED
+
+                </h1>
+
+
+                <div class="subtitle">
+
+                    Society for Rural and Eco Development
+
                 </div>
-                <div class="footer-column">
-                    <h3>Coalitions</h3>
-                    <ul>
-                        <li><a href="#">The Influencers</a></li>
-                        <li><a href="#">The Collaborators</a></li>
-                    </ul>
+
+
+                <p class="description">
+
+                    We are currently working on a new and improved
+                    website to better connect with our communities,
+                    partners and supporters. Our new digital platform
+                    is being developed with a fresh look and improved
+                    information about our work and initiatives.
+
+                </p>
+
+
+                <p class="description">
+
+                    Thank you for your patience and continued support.
+                    We look forward to welcoming you to our new
+                    website soon.
+
+                </p>
+
+
+                <p class="description">
+
+                    For any queries or assistance, please feel free
+                    to reach out to us via phone or email. We are here
+                    to help and provide any information you may need.
+
+                </p>
+
+
+
+                <!-- =================================================
+                     CONTACT BUTTONS
+                ================================================== -->
+
+                <div class="contact-buttons">
+
+
+                    <a
+                        href="tel:+919441130128"
+                        class="contact-btn phone-btn"
+                    >
+
+                        ☎ &nbsp; +91 94411 30128
+
+                    </a>
+
+
+                    <a
+                        href="mailto:contact@sredngo.org"
+                        class="contact-btn email-btn"
+                    >
+
+                        ✉ &nbsp;
+                        contact@sredngo.org / sred.org@gmail.com
+
+                    </a>
+
+
                 </div>
-                <div class="footer-column">
-                    <h3>Resources</h3>
-                    <ul>
-                        <li><a href="#">Events</a></li>
-                        <li><a href="#">News & Media</a></li>
-                        <li><a href="#">Contact Us</a></li>
-                        <li><a href="#">Privacy Policy</a></li>
-                    </ul>
-                </div>
+
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 SRED. All rights reserved.</p>
+
+
+
+            <!-- =================================================
+                 RIGHT SIDE
+            ================================================== -->
+
+            <div class="visual">
+
+
+                <!-- =================================================
+                     PROFILE BUTTON
+                ================================================== -->
+
+                <div class="profile-area">
+
+                    <a
+                        href="sred_profile.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="profile-btn"
+                    >
+
+                        📄 &nbsp;
+                        Explore SRED Profile
+
+                    </a>
+
+
+                    <div class="profile-description">
+
+                        Know about SRED, our thematic areas,
+                        projects and impact.
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     MAIN SRED LOGO
+                ================================================== -->
+
+                <div class="logo-container">
+
+
+                    <img
+                        src="sred-logo.png"
+                        alt="Society for Rural and Eco Development Logo"
+                        class="main-logo"
+                    >
+
+                </div>
+
+
+
+                <!-- =================================================
+                     FLOATING CARD 1
+                ================================================== -->
+
+                <div class="floating-card card-one">
+
+                    🌱 Rural Development
+
+                </div>
+
+
+
+                <!-- =================================================
+                     FLOATING CARD 2
+                ================================================== -->
+
+                <div class="floating-card card-two">
+
+                    ❤️ Health & Sanitation
+
+                </div>
+
+
+
+                <!-- =================================================
+                     FLOATING CARD 3
+                ================================================== -->
+
+                <div class="floating-card card-three">
+
+                    🤝 Community Development
+
+                </div>
+
+
             </div>
-        </div>
+
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ===================================================== -->
+
+    <footer>
+
+        © <span id="year"></span>
+
+        <strong>SRED</strong>
+
+        — Society for Rural and Eco Development.
+
+        All rights reserved.
+
     </footer>
 
-    <script src="script.js"></script>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
+
+
 </body>
+
 </html>
